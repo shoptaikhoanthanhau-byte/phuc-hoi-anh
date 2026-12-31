@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Lora:wght@600&display=swap">
 <style>
-:root{color-scheme:light;--plum:#4a1018;--deep:#30090f;--paper:#fff;--rose:#fbe3dc;--ink:#2a0a0e;--dim:#6f4247;--red:#c9241c;--line:#e3bfb7}
+:root{--e:cubic-bezier(.22,1,.36,1);color-scheme:light;--plum:#4a1018;--deep:#30090f;--paper:#fff;--rose:#fbe3dc;--ink:#2a0a0e;--dim:#6f4247;--red:#c9241c;--line:#e3bfb7}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--plum);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(32px,5vw,68px) max(16px,5vw)}
@@ -23,14 +23,14 @@ a{color:inherit}
 .hero p{margin:18px 0 24px;max-width:46ch;font-size:17px}
 .hero .go{display:flex;flex-wrap:wrap;gap:12px}
 figure{margin:0;justify-self:center;width:100%;max-width:430px}
-.ba{--x:52%;position:relative;aspect-ratio:600/740;background:#fff;box-shadow:0 0 0 12px #fff6ee,14px 20px 0 12px var(--deep);margin:12px}
-.ba svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.old{position:absolute;inset:0;-webkit-clip-path:inset(0 calc(100% - var(--x)) 0 0);clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.tone{filter:sepia(.85) saturate(.5) contrast(.62) brightness(1.18)}
-.ba i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
-.ba i::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%23c9241c' stroke-width='3'%3E%3Cpath d='M18 15l-8 8 8 8M28 15l8 8-8 8'/%3E%3C/svg%3E");box-shadow:0 2px 0 #0004}
+.ba{position:relative;aspect-ratio:900/1110;background:#fff;box-shadow:0 0 0 12px #fff6ee,14px 20px 0 12px var(--deep);margin:12px}
+.ba img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.khu{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.old,#cui,#tay{will-change:transform}.old{position:absolute;inset:0;overflow:hidden;transform:translateX(-48%)}#cui{transform:translateX(48%)}
+#tay{position:absolute;inset:0;transform:translateX(52%)}#tay::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff}
+#tay::after{content:"";position:absolute;top:50%;left:0;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%23c9241c' stroke-width='3'%3E%3Cpath d='M18 15l-8 8 8 8M28 15l8 8-8 8'/%3E%3C/svg%3E");box-shadow:0 2px 0 #0004}
 .ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.ba input:focus-visible~i::after{outline:3px solid var(--red);outline-offset:3px}
+.ba input:focus-visible~.khu #tay::after{outline:3px solid var(--red);outline-offset:3px}
 .ba b{position:absolute;bottom:14px;background:#30090fd9;color:#fff;font-size:14px;font-weight:500;padding:4px 10px;border-radius:4px;pointer-events:none}
 figcaption{font-size:13px;color:#eabdb2;margin:36px 12px 0}
 .calc{background:var(--paper)}
@@ -87,58 +87,31 @@ form{display:grid;gap:14px}#sx{margin-top:14px}#ds{display:grid;gap:14px}#ds img
 .gia{background:var(--paper);border-top:1px solid var(--line)}.gia #rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}#baogia{background:var(--rose);border-radius:6px;padding:20px;margin-top:16px}#baogia .acc{margin-bottom:12px}#baogia .red{width:100%;margin-top:14px;min-height:52px}#tra{border:1px solid var(--line);border-radius:6px;padding:20px;margin-top:16px;text-align:center}#tra p{margin:0 auto}#tra canvas{display:block;width:min(260px,100%);margin:12px auto;image-rendering:pixelated}#tra button{width:100%;margin-top:10px}#tra .small{margin-top:10px}
 @media(max-width:760px){.gia #rows{grid-template-columns:minmax(0,1fr)}.hero p{margin-block:12px 18px}}@media(max-width:480px){.card .two{grid-template-columns:1fr 1fr;gap:12px}}
 
-.btn,button{transition:transform .15s,background-color .2s,box-shadow .2s}.btn:active,button:active{transform:scale(.97)}
-.old .tone{will-change:transform}
+.btn,button{transition:transform .25s var(--e),background-color .25s}.btn:active,button:active{transform:scale(.97)}
 .pick{transition:background-color .2s,transform .2s}.pick.keo{background:#f7cfc6;transform:scale(1.015)}.pick svg{width:40px;height:40px;color:var(--red)}
-#thumbs div{animation:hien .3s both}
+#thumbs div{animation:hien .5s var(--e) both}
 #bar{height:10px;border-radius:5px;background:var(--rose);overflow:hidden}#bar i{display:block;height:100%;width:100%;background:var(--red);border-radius:5px;transform:translateX(calc(var(--p,0)*1% - 100%));transition:transform .5s}#bar.cho i{transition:transform 9s cubic-bezier(.1,.7,.3,1)}
 .tick{display:block;width:64px;height:64px;margin-bottom:10px}.tick circle{fill:var(--red);transform-origin:center;animation:no .45s cubic-bezier(.2,1.5,.4,1) both}.tick path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;animation:ve .4s .3s both}
-#td,#baogia,#tra,#kq,#done{animation:hien .4s both}
+#td,#baogia,#tra,#kq,#done{animation:hien .7s var(--e) both}#baogia,#tra{animation-delay:.12s}.cho-tai{opacity:.45;pointer-events:none}#td,#baogia,#tra,#kq{transition:opacity .3s}
 #td{margin-top:22px}#td .dau{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font-size:15px}
 ol.ray{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:16px 0 14px;position:relative}
 .ray li{border:0;padding:24px 2px 0;font-size:13px;text-align:center;color:var(--dim)}
 .ray li::before{top:0;left:50%;width:16px;height:16px;margin-left:-8px;background:#fff;border:2px solid #b98a88;z-index:1;box-sizing:border-box}
 .ray li::after{content:"";position:absolute;top:7px;left:-50%;width:100%;height:3px;background:var(--line)}.ray li:first-child::after{display:none}
-.ray li.xong::before{background:var(--plum);border-color:var(--plum)}.ray li.xong::after,.ray li.nay::after{background:var(--plum);transform-origin:left;animation:keo .4s both;animation-delay:calc(var(--i)*.12s)}
+.ray li.xong::before{background:var(--plum);border-color:var(--plum)}.ray li.xong::after,.ray li.nay::after{background:var(--plum);transform-origin:left;animation:keo .6s var(--e) both;animation-delay:calc(var(--i)*.1s)}
 .ray li.xong{color:var(--ink)}.ray li.nay{color:var(--red);font-weight:700}.ray li.nay::before{background:var(--red);border-color:var(--red)}
-.ray li.nay span::before{content:"";position:absolute;top:0;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--red);animation:nhip 1.8s ease-out infinite}
+.ray li.nay span::before{content:"";position:absolute;top:0;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--red);animation:nhip 2.4s cubic-bezier(.2,.6,.4,1) infinite}
 .hen{background:var(--rose);border-radius:6px;padding:14px 16px}.hen b{display:block;font-size:17px}
 #xn{border-top:1px solid var(--line);margin-top:18px;padding-top:8px}#tra #dck{min-height:54px;font-size:18px}.bill{position:relative;display:block;border:2px dashed #b98a88;border-radius:6px;padding:12px;font-size:15px;margin-top:10px;overflow-wrap:anywhere}.bill.co{border:2px solid var(--plum);background:var(--rose);font-weight:700}.bill input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.bill:focus-within{outline:3px solid #f0a08f;outline-offset:2px}#sb:empty{display:none}
 #quen{font-size:14px;min-height:44px;margin-top:4px}
 .khung{aspect-ratio:4/3;display:grid;place-items:center;background:var(--rose);color:var(--dim);font-size:15px;position:relative;overflow:hidden}.khung::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff0,#fff9,#fff0);animation:luot 1.4s infinite}
-#ds img{animation:hien .5s both}
+#ds img{animation:mo .6s ease-out both}
 .how li em{display:block;font-style:normal;font-weight:700;font-size:15px;color:var(--red);margin-top:6px}
-@keyframes hien{from{opacity:0;transform:translateY(12px)}}@keyframes no{from{transform:scale(0)}}@keyframes ve{from{stroke-dashoffset:40}}@keyframes keo{from{transform:scaleX(0)}}@keyframes nhip{from{opacity:.6}to{transform:scale(2.6);opacity:0}}@keyframes luot{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes hien{from{opacity:0;transform:translateY(16px)}}@keyframes mo{from{opacity:0}}@keyframes no{from{transform:scale(0)}}@keyframes ve{from{stroke-dashoffset:40}}@keyframes keo{from{transform:scaleX(0)}}@keyframes nhip{from{opacity:.6}to{transform:scale(2.6);opacity:0}}@keyframes luot{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @media(hover:hover){.red:hover:not(:disabled){background:#a91b15}.pick:hover{background:#f9d6cd}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ray li.nay span::before{display:none}}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6fa3a0"/><stop offset="1" stop-color="#245058"/></linearGradient>
-<linearGradient id="ao" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#e2566a"/><stop offset="1" stop-color="#a32845"/></linearGradient>
-<clipPath id="fc"><path d="M212 262C208 160 392 160 388 262C387 352 350 418 300 420C250 418 213 352 212 262Z"/></clipPath>
-<symbol id="p" viewBox="0 0 600 740">
-<path fill="url(#bg)" d="M0 0h600v740H0z"/><path fill="#86b5ae" opacity=".45" d="M0 0h330C250 210 130 330 0 400z"/>
-<path fill="#1f1518" d="M186 270C160 90 440 90 414 270C424 350 408 420 372 440H228C192 420 176 350 186 270Z"/>
-<path fill="#d99a7c" d="M252 370h96v130h-96z"/><path fill="#b8745c" d="M262 408C290 432 326 428 348 392V500H262z"/>
-<path fill="url(#ao)" d="M20 740C30 590 110 540 240 498C270 520 330 520 360 498C490 540 570 590 580 740Z"/>
-<path fill="#7f1b37" opacity=".55" d="M360 498C490 540 570 590 580 740H430C440 640 420 560 360 498Z"/>
-<path fill="#ef7383" d="M244 452C280 474 320 474 356 452L364 512C330 536 270 536 236 512Z"/><path fill="#a32845" d="M316 470C332 467 346 460 356 452L364 512C352 520 338 526 322 528Z"/>
-<path fill="none" stroke="#7f1b37" stroke-width="4" d="M304 530C340 570 420 580 470 640"/>
-<g fill="#fff3e4"><circle cx="218" cy="540" r="8"/><circle cx="234" cy="558" r="8"/><circle cx="253" cy="572" r="9"/><circle cx="275" cy="581" r="9"/><circle cx="299" cy="585" r="10"/><circle cx="323" cy="581" r="9"/><circle cx="345" cy="572" r="9"/><circle cx="364" cy="558" r="8"/><circle cx="380" cy="540" r="8"/></g>
-<ellipse cx="210" cy="300" rx="14" ry="26" fill="#e2a686"/><ellipse cx="390" cy="300" rx="14" ry="26" fill="#bd7a60"/>
-<circle cx="208" cy="332" r="8" fill="#fff3e4"/><circle cx="392" cy="332" r="8" fill="#f3dcc8"/>
-<path fill="#f2bf9f" d="M212 262C208 160 392 160 388 262C387 352 350 418 300 420C250 418 213 352 212 262Z"/>
-<path clip-path="url(#fc)" fill="#d6957a" d="M400 160V430H290C350 400 366 330 356 240Z"/>
-<g clip-path="url(#fc)" fill="#e98d7c" opacity=".45"><ellipse cx="244" cy="338" rx="24" ry="16"/><ellipse cx="350" cy="338" rx="22" ry="16"/></g>
-<path fill="#2b1c1f" d="M300 160C230 156 198 210 206 296C222 262 236 222 300 192C364 222 378 262 394 296C402 210 370 156 300 160Z"/>
-<path fill="none" stroke="#5b4144" stroke-width="5" stroke-linecap="round" d="M218 226C230 196 256 178 286 172"/>
-<g fill="none" stroke="#38211f" stroke-width="6" stroke-linecap="round"><path d="M234 268C246 258 264 258 276 266M324 266C336 258 354 258 366 268"/></g>
-<g fill="#fff"><path d="M234 296C246 282 266 282 276 298C264 306 246 306 234 296ZM324 298C334 282 354 282 366 296C354 306 336 306 324 298Z"/></g>
-<g fill="#2b1614"><circle cx="256" cy="294" r="9.500"/><circle cx="344" cy="294" r="9.500"/></g><g fill="#fff"><circle cx="253" cy="291" r="3"/><circle cx="341" cy="291" r="3"/></g>
-<g fill="none" stroke="#2b1614" stroke-width="5" stroke-linecap="round"><path d="M231 295C246 279 266 280 278 298M322 298C334 280 354 279 369 295"/></g>
-<path fill="none" stroke="#b8745c" stroke-width="5" stroke-linecap="round" d="M304 300C308 322 314 332 312 340C306 347 296 347 289 342"/>
-<path fill="#c2333f" d="M268 370C280 364 292 361 300 366C308 361 320 364 332 370C318 390 282 390 268 370Z"/><path fill="none" stroke="#86202c" stroke-width="3" stroke-linecap="round" d="M266 369C288 376 312 376 334 369"/>
-</symbol></defs></svg>
+
 
 <header class="band hero"><div class="in">
 <div><h1>Gửi ảnh cũ, nhận báo giá</h1>
@@ -152,13 +125,9 @@ ol.ray{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:16px 0 14px;po
 <div id="bar" hidden><i></i></div><p id="said" role="status"></p>
 <div id="done" hidden><svg class="tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M20 33l9 9 16-18"/></svg><p>Đã nhận ảnh. Mã đơn của bạn</p><p class="acc" id="ma"></p><p class="small">Dự kiến có báo giá trong khoảng 2 giờ, gửi buổi tối muộn thì sáng hôm sau. Chụp lại mã này để xem giá và demo, đừng gửi mã cho người lạ.</p><button type="button" id="cma">Chép mã đơn</button></div></div>
 <button type="button" class="lk" data-to="xem-demo" id="toi">Đã gửi ảnh rồi? Xem báo giá và demo</button></div>
-<figure><div class="ba" id="ba">
-<svg viewBox="0 0 600 740" role="img" aria-label="Hình vẽ chân dung sau phục hồi, màu rõ"><use href="#p"/></svg>
-<div class="old" role="img" aria-label="Hình vẽ chân dung trước phục hồi, phai màu và nứt"><svg class="tone" viewBox="0 0 600 740" aria-hidden="true"><use href="#p"/></svg><svg viewBox="0 0 600 740" aria-hidden="true">
-<g fill="#8a5a2b" opacity=".3"><path d="M40 80C110 20 190 70 170 140C150 210 60 200 40 80Z"/><path d="M60 560C140 520 230 600 190 690C140 740 20 700 60 560Z"/><path d="M420 420C500 390 560 460 520 530C470 570 390 510 420 420Z"/></g>
-<g fill="none" stroke="#fdf3e2" stroke-linejoin="round"><path stroke-width="7" d="M0 250L70 268L118 240L190 276L236 262L290 320L352 334L420 306L600 356"/><path stroke-width="4" d="M190 276L176 350L214 420L196 520L240 610L226 740M118 240L140 160L120 60L150 0M420 306L452 200L430 90L470 0"/><path stroke-width="2" d="M60 380L170 420M300 20L280 130L310 190M250 470L330 520L390 640"/></g>
-<path fill="#4a1018" d="M0 0H96L78 26L84 48L52 60L44 92L18 98L0 128Z"/><path fill="none" stroke="#fdf3e2" stroke-width="6" d="M96 0L78 26L84 48L52 60L44 92L18 98L0 128"/></svg></div>
-<input type="range" id="cmp" min="0" max="100" value="52" aria-label="Kéo để so sánh trước và sau"><i></i><b style="left:14px">Trước</b><b style="right:14px">Sau</b></div>
+<figure><div class="ba" id="ba"><img src="sau.webp" width="900" height="1110" alt="Hình vẽ chân dung sau phục hồi, màu rõ">
+<div class="khu"><div class="old" id="cu"><img id="cui" src="truoc.webp" width="900" height="1110" alt="Hình vẽ chân dung trước phục hồi, phai màu và nứt"></div></div>
+<input type="range" id="cmp" min="0" max="100" value="52" aria-label="Kéo để so sánh trước và sau"><div class="khu"><i id="tay"></i></div><b style="left:14px">Trước</b><b style="right:14px">Sau</b></div>
 <figcaption>Kéo ngang để so sánh. Đây là hình vẽ minh hoạ, không phải ảnh khách.</figcaption></figure>
 </div></header>
 
@@ -206,7 +175,6 @@ const KEY='don-phuc-hoi-anh',$=i=>document.getElementById(i),vnd=n=>n.toLocaleSt
 $('rows').innerHTML=GIA.map(g=>`<div class="row"><div><h3>${g.ten}</h3><p>${g.mo}</p></div><strong>${g.from?'từ ':''}${vnd(g.gia)}</strong></div>`).join('');
 const EM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nho=(ma,zalo)=>{try{localStorage.setItem(KEY,JSON.stringify({ma,zalo}))}catch{}};
-const dem=(e,n)=>{if(EM||e.dataset.n==n){e.dataset.n=n;e.textContent=vnd(n);return}e.dataset.n=n;const t0=performance.now(),f=t=>{if(e.dataset.n!=n)return;const k=Math.min(1,Math.max(0,(t-t0)/700));e.textContent=vnd(k<1?Math.round(n*(1-(1-k)**3)/1000)*1000:n);if(k<1)requestAnimationFrame(f)};f(t0)};
 const copy=async(t,o,ok,no)=>{try{await navigator.clipboard.writeText(t);$(o).textContent=ok}catch{$(o).textContent=no}};
 for(const b of document.querySelectorAll('[data-to]'))b.addEventListener('click',()=>$(b.dataset.to).scrollIntoView({behavior:EM?'auto':'smooth'}));
 const API='https://script.google.com/macros/s/AKfycbzkFBoJrGBWQ3aqb84JYXX1DWCMjg-DN3bxeNsUq1zhG7ATIk3X41vXNelmbk4-cknokA/exec';
@@ -244,14 +212,16 @@ const TT={'Đang gửi ảnh':[0,'Ảnh chưa gửi xong','Bạn gửi lại, ho
 'Khách ưng':[4,'Bạn đã ưng bản này','Chuyển nốt phần còn lại, khoảng 1 giờ sau là nhận bản nét qua Zalo.'],
 'Báo đã trả nốt':[4,'Đã báo chuyển phần còn lại','Trường Thành kiểm tra tiền rồi gửi bản nét qua Zalo, dự kiến trong khoảng 1 giờ.'],
 'Xong':[5,'Đơn đã xong','Bản nét đã gửi qua Zalo. Cảm ơn bạn.']};
-const tienDo=r=>{const t=TT[r.trangThai]||[1,r.trangThai,''];$('tma').textContent='Đơn '+r.ma;$('tten').textContent=r.ten||'';$('ray').replaceChildren(...BUOC.map((b,i)=>{const l=document.createElement('li'),x=document.createElement('span');x.textContent=b;l.style.setProperty('--i',i);l.className=i<t[0]?'xong':i===t[0]?'nay':'';if(i===t[0])l.setAttribute('aria-current','step');l.append(x);return l}));
-  $('h1').textContent=t[1];$('h2').textContent=r.duKien&&/^(Mới|Đang làm|Cần sửa|Khách chốt|Đã báo giá|Báo đã cọc|Báo đã trả nốt)$/.test(r.trangThai)?'Dự kiến: '+r.duKien:t[2];$('td').hidden=false;$('toi').textContent='Đơn '+r.ma+': '+t[1].toLowerCase()+'. Xem đơn'};
+let rayCu='';
+const tienDo=r=>{const t=TT[r.trangThai]||[1,r.trangThai,''],moi=r.ma+t[0];$('tma').textContent='Đơn '+r.ma;$('tten').textContent=r.ten||'';if(moi!==rayCu||$('td').hidden)$('ray').replaceChildren(...BUOC.map((b,i)=>{const l=document.createElement('li'),x=document.createElement('span');x.textContent=b;l.style.setProperty('--i',i);l.className=i<t[0]?'xong':i===t[0]?'nay':'';if(i===t[0])l.setAttribute('aria-current','step');l.append(x);return l}));
+  rayCu=moi;$('h1').textContent=t[1];$('h2').textContent=r.duKien&&/^(Mới|Đang làm|Cần sửa|Khách chốt|Đã báo giá|Báo đã cọc|Báo đã trả nốt)$/.test(r.trangThai)?'Dự kiến: '+r.duKien:t[2];$('td').hidden=false;$('toi').textContent='Đơn '+r.ma+': '+t[1].toLowerCase()+'. Xem đơn'};
 const o=(i,v)=>i+String(v.length).padStart(2,'0')+v,ma_=(tien,nd)=>{let s=o('00','01')+o('01','12')+o('38',o('00','A000000727')+o('01',o('00','970422')+o('01','0377173002'))+o('02','QRIBFTTA'))+o('53','704')+o('54',String(tien))+o('58','VN')+o('62',o('08',nd))+'6304',c=0xFFFF;for(const h of s){c^=h.charCodeAt(0)<<8;for(let i=0;i<8;i++)c=c&0x8000?(c<<1^0x1021)&0xFFFF:c<<1&0xFFFF}return s+c.toString(16).toUpperCase().padStart(4,'0')};
 const hienTra=(ma,tien,coc)=>{const nd=(coc?'Coc ':'Tra not ')+ma;$('t0').textContent=coc?'Quét mã để chuyển cọc':'Quét mã để trả phần còn lại';$('t1').textContent=vnd(tien);$('t2').textContent=nd;$('t3').textContent=coc?'Nhận được cọc, Trường Thành bắt đầu làm và nhắn bạn qua Zalo.':'Nhận được tiền, Trường Thành gửi bản nét không logo qua Zalo.';
   const q=qrcode(0,'M');q.addData(ma_(tien,nd));q.make();const n=q.getModuleCount(),k=12,v=$('qr'),x=v.getContext('2d');v.width=v.height=(n+8)*k;x.fillStyle='#fff';x.fillRect(0,0,v.width,v.height);x.fillStyle='#000';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect((j+4)*k,(i+4)*k,k,k)};
-let luot=0;
-const hien=async(r,m,z)=>{$('sx').textContent='';tienDo(r);nho(r.ma,z);const g=+String(r.gia||'').replace(/\D/g,'');$('baogia').hidden=!(r.trangThai==='Đã báo giá'&&g);if(g){if(!$('baogia').hidden)dem($('g1'),g);$('g2').textContent=vnd(Math.ceil(g/2));$('g3').textContent=vnd(g-Math.ceil(g/2))}const coc=r.trangThai==='Khách chốt';$('tra').hidden=!(g&&(coc||r.trangThai==='Khách ưng'));if(!$('tra').hidden)hienTra(r.ma,coc?Math.ceil(g/2):g-Math.ceil(g/2),coc);$('kq').hidden=!r.soDemo;$('fb').hidden=r.trangThai!=='Có demo';$('sua').disabled=$('gy').disabled=!r.conSua;$('ds').replaceChildren();
-  const lan=++luot,k=Array.from({length:r.soDemo},()=>{const d=document.createElement('div');d.className='khung';d.textContent='Đang tải ảnh demo...';return d});$('ds').append(...k);for(let i=0;i<k.length;i++){let u='';try{u=await goi('layDemo',m,z,i)}catch{}if(lan!==luot)return;if(!/^data:image\/(jpeg|png|webp);base64,/.test(u)){k[i].className='';k[i].textContent='Ảnh này chưa tải được, bạn bấm Xem đơn lại nhé.';continue}const g=document.createElement('img');g.alt='Bản demo '+(i+1);g.src=u;k[i].replaceWith(g)}};
+let luot=0,dsCu='';
+const hien=async(r,m,z)=>{$('sx').textContent='';tienDo(r);nho(r.ma,z);const g=+String(r.gia||'').replace(/\D/g,'');$('baogia').hidden=!(r.trangThai==='Đã báo giá'&&g);if(g){$('g1').textContent=vnd(g);$('g2').textContent=vnd(Math.ceil(g/2));$('g3').textContent=vnd(g-Math.ceil(g/2))}const coc=r.trangThai==='Khách chốt';$('tra').hidden=!(g&&(coc||r.trangThai==='Khách ưng'));if(!$('tra').hidden)hienTra(r.ma,coc?Math.ceil(g/2):g-Math.ceil(g/2),coc);$('kq').hidden=!r.soDemo;$('fb').hidden=r.trangThai!=='Có demo';$('sua').disabled=$('gy').disabled=!r.conSua;
+  const dsMoi=[r.ma,r.lan,r.soDemo].join();for(const e of ['td','baogia','tra','kq'])$(e).classList.remove('cho-tai');if(dsMoi===dsCu)return;dsCu='';$('ds').replaceChildren();
+  let loi=false;const lan=++luot,k=Array.from({length:r.soDemo},()=>{const d=document.createElement('div');d.className='khung';d.textContent='Đang tải ảnh demo...';return d});$('ds').append(...k);for(let i=0;i<k.length;i++){let u='';try{u=await goi('layDemo',m,z,i)}catch{}if(lan!==luot)return;if(!/^data:image\/(jpeg|png|webp);base64,/.test(u)){k[i].className='';k[i].textContent='Ảnh này chưa tải được, bạn bấm Xem đơn lại nhé.';loi=true;continue}const g=document.createElement('img');g.alt='Bản demo '+(i+1);g.src=u;try{await g.decode()}catch{}if(lan!==luot)return;k[i].replaceWith(g)}if(!loi)dsCu=dsMoi};
 const chay=async(b,f)=>{b.disabled=true;$('sx').textContent='Đang tải...';try{await f()}catch(e){$('sx').textContent=e.message}finally{b.disabled=false}};
 $('chot').addEventListener('click',()=>{const m=$('mx').value,z=$('zx').value;chay($('chot'),async()=>{await hien(await goi('chotGia',m,z),m,z);$('tra').scrollIntoView({block:'center'})})});
 const chonBill=()=>{const f=$('bill').files[0];$('tb').textContent=f?'Đã chọn: '+f.name:'Thêm ảnh chụp chuyển khoản (không bắt buộc)';$('tb').parentNode.classList.toggle('co',!!f);$('sb').textContent=''};
@@ -262,15 +232,17 @@ $('dck').addEventListener('click',async()=>{const m=$('mx').value,z=$('zx').valu
   try{const r=await goi('daChuyen',m,z,f?kieu(f):'',f?await doc(f):'');$('bill').value='';chonBill();hien(r,m,z).catch(()=>{});$('td').scrollIntoView({block:'center',behavior:EM?'auto':'smooth'})}catch(e){s.textContent=e.message+' Bạn bấm lại giúp mình.'}finally{b.disabled=$('bill').disabled=false}});
 $('luu').addEventListener('click',()=>$('qr').toBlob(async b=>{const f=new File([b],'ma-chuyen-khoan.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}));
 $('cstk').addEventListener('click',()=>copy('0377173002','sx','Đã chép số tài khoản.','Số tài khoản: 0377173002'));
-$('fx').addEventListener('submit',e=>{e.preventDefault();const m=$('mx').value,z=$('zx').value;an();chay($('bx'),async()=>hien(await goi('xemDon',m,z),m,z))});
-const an=()=>{luot++;$('td').hidden=$('kq').hidden=$('baogia').hidden=$('tra').hidden=true};
+$('fx').addEventListener('submit',e=>{e.preventDefault();const m=$('mx').value,z=$('zx').value;const K=['td','baogia','tra','kq'].map($);K.forEach(e=>e.classList.add('cho-tai'));chay($('bx'),async()=>{try{await hien(await goi('xemDon',m,z),m,z)}catch(e){an();throw e}finally{K.forEach(e=>e.classList.remove('cho-tai'))}})});
+const an=()=>{luot++;dsCu='';$('td').hidden=$('kq').hidden=$('baogia').hidden=$('tra').hidden=true};
 $('quen').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch{}an();$('mx').value=$('zx').value='';$('toi').textContent='Đã gửi ảnh rồi? Xem báo giá và demo';$('sx').textContent='Đã xoá khỏi máy này. Đơn vẫn còn, bạn nhập mã là xem lại được.'});
 const tra=(b,u)=>{const m=$('mx').value,z=$('zx').value;chay(b,async()=>{await hien(await goi('gopY',m,z,u,$('gy').value),m,z);$('gy').value=''})};
 $('ung').addEventListener('click',()=>tra($('ung'),true));$('sua').addEventListener('click',()=>$('gy').value.trim()?tra($('sua'),false):$('sx').textContent='Bạn ghi rõ chỗ cần sửa giúp mình.');
 $('cacc').addEventListener('click',()=>copy('0377173002','accsaid','Đã chép số tài khoản. Chỉ chuyển sau khi bạn đã đồng ý giá, đúng tên ở trên.','Máy không cho chép tự động. Bạn nhấn giữ vào số tài khoản để chép.'));
-let keoTay=false;const cmp=()=>$('ba').style.setProperty('--x',$('cmp').value+'%');$('cmp').addEventListener('input',()=>{keoTay=true;cmp()});
+const vt=x=>[`translateX(${x-100}%)`,`translateX(${100-x}%)`,`translateX(${x}%)`],lop=[$('cu'),$('cui'),$('tay')];let chuyen=[];
+const cmp=()=>{for(const a of chuyen)a.cancel();chuyen=[];const v=vt(+$('cmp').value);lop.forEach((e,i)=>e.style.transform=v[i])};$('cmp').addEventListener('input',cmp);
 cmp();
-if(!EM){const t0=performance.now()+500,f=t=>{if(keoTay)return;const k=Math.min(1,Math.max(0,(t-t0)/3200));$('ba').style.setProperty('--x',52+36*Math.sin(k*Math.PI*2)*(1-k*.35)+'%');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+// Trượt giới thiệu: chỉ đổi transform nên card đồ hoạ lo hết, không vẽ lại ảnh.
+if(!EM)Promise.all([...document.querySelectorAll('.ba img')].map(i=>i.decode())).then(()=>{if(+$('cmp').value!==52)return;const m=[52,84,24,52].map(vt);chuyen=lop.map((e,i)=>e.animate(m.map(v=>({transform:v[i],easing:'cubic-bezier(.45,0,.55,1)'})),{duration:4200,delay:500}))}).catch(()=>{});
 // Mở lại trang là thấy ngay đơn đã gửi từ máy này.
 try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c){$('mx').value=c.ma;$('zx').value=c.zalo;chay($('bx'),async()=>hien(await goi('xemDon',c.ma,c.zalo),c.ma,c.zalo))}}catch{}
 }
