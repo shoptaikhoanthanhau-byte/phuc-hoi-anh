@@ -130,6 +130,7 @@ html{scroll-padding-top:59px}@media(prefers-reduced-motion:no-preference){html{s
 @media(max-width:760px){#mau{display:none}}
 #toi{width:100%;background:#fff1ec;color:var(--plum);border:0;border-radius:6px;padding:14px 18px;margin-bottom:16px;justify-content:space-between;gap:14px;text-align:left}#toi small{display:block;font-size:15px;font-weight:500}#toi b{display:block;font-size:20px;color:var(--red)}#toi svg{width:30px;height:30px;flex:none;color:var(--red);transition:transform .3s var(--e)}#toi:hover svg{transform:translateX(5px)}
 .gap{margin-top:16px}.gap b{display:block;margin-bottom:8px}.gap div{display:flex;flex-wrap:wrap;gap:10px}.gap a{flex:1 1 200px;white-space:nowrap}
+#loai{border:0;margin:0;padding:0}#loai legend{font-weight:700;padding:0;margin-bottom:10px}#loai legend span{display:block;font-weight:400;font-size:14px;color:var(--dim)}#loai div{display:flex;flex-wrap:wrap;gap:8px}#loai label{display:block;position:relative;cursor:pointer;font-weight:500}#loai input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}#loai label span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #c99a95;border-radius:22px;font-size:15px;transition:background-color .2s,color .2s,border-color .2s}#loai input:checked+span{background:var(--plum);border-color:var(--plum);color:#fff}#loai input:focus-visible+span{outline:3px solid #f0a08f;outline-offset:2px}@media(hover:hover){#loai input:not(:checked):hover+span{background:var(--rose)}}
 #quen{font-size:14px;min-height:44px;margin-top:4px}
 .khung{aspect-ratio:4/3;display:grid;place-items:center;background:var(--rose);color:var(--dim);font-size:15px;position:relative;overflow:hidden}.khung::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff0,#fff9,#fff0);animation:luot 1.4s infinite}
 #ds img{animation:mo .6s ease-out both}
@@ -147,24 +148,25 @@ html{scroll-padding-top:59px}@media(prefers-reduced-motion:no-preference){html{s
 <button type="button" data-to="xem-demo" id="toi"><span><small id="toi1">Đã gửi ảnh rồi?</small><b id="toi2">Xem báo giá và demo</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <div class="card" id="form"><label class="pick" for="anh"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h30v23H5zM6 28l9-9 7 7 4-4 8 8M20 3"/><circle cx="27" cy="16" r="2.5"/></svg><b>Chọn ảnh cần làm</b><span>Tối đa 10 ảnh, mỗi ảnh 15 MB</span><input type="file" id="anh" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple></label><div id="thumbs"></div>
 <div class="two"><label for="ten">Tên của bạn<input type="text" id="ten" maxlength="60" autocomplete="name"></label><label for="zalo">Số Zalo<input type="tel" id="zalo" maxlength="16" inputmode="tel" autocomplete="tel"></label></div>
-<label for="note">Muốn làm gì với ảnh? (không bắt buộc)<input type="text" id="note" maxlength="400" placeholder="Ví dụ: làm nét, lên màu"></label>
+<fieldset id="loai"><legend>Bạn cần làm ảnh gì? <span>Chọn nhiều được, bỏ qua cũng được</span></legend><div><label><input type="checkbox" name="loai" value="Làm nét ảnh cũ"><span>Làm nét ảnh cũ</span></label><label><input type="checkbox" name="loai" value="Lên màu"><span>Lên màu</span></label><label><input type="checkbox" name="loai" value="Ảnh thờ"><span>Ảnh thờ</span></label><label><input type="checkbox" name="loai" value="Ảnh thẻ"><span>Ảnh thẻ</span></label><label><input type="checkbox" name="loai" value="Ghép thêm người"><span>Ghép thêm người</span></label><label><input type="checkbox" name="loai" value="Xoá người, vật"><span>Xoá người, vật</span></label><label><input type="checkbox" name="loai" value="Đổi nền, quần áo"><span>Đổi nền, quần áo</span></label><label><input type="checkbox" name="loai" value="Khác"><span>Khác</span></label></div></fieldset>
+<label for="note">Dặn thêm (không bắt buộc)<input type="text" id="note" maxlength="400" placeholder="Ví dụ: làm nét, lên màu"></label>
 <details id="tiem"><summary>Bạn là tiệm ảnh, tiệm in, quán?</summary><label for="dau">Chữ chìm in lên ảnh demo<input type="text" id="dau" maxlength="60" placeholder="Ví dụ: Tiệm ảnh Hoa Mai 09xx xxx xxx"></label><p class="small">Demo sẽ in tên tiệm bạn, không có tên bên mình, gửi thẳng cho khách của bạn được. Bản nét không có chữ nào. Để trống thì in "Thành Âu làm gì".</p></details>
 <input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
 <button type="button" class="red" id="gui">Gửi ảnh</button>
 <p class="small" id="ck">Bấm gửi là bạn xác nhận được phép dùng ảnh này và đồng ý cho xử lý ảnh, có dùng công cụ AI.</p>
 <div id="bar" hidden><i></i></div><p id="said" role="status"></p>
 <div id="done" hidden><svg class="tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M20 33l9 9 16-18"/></svg><p>Đã nhận ảnh. Mã đơn của bạn</p><p class="acc" id="ma"></p><p class="small">Dự kiến có báo giá trong khoảng 2 giờ, gửi buổi tối muộn thì sáng hôm sau. Chụp lại mã này để xem giá và demo, đừng gửi mã cho người lạ.</p><button type="button" id="cma">Chép mã đơn</button></div></div></div>
-<figure><div class="ba" id="ba"><img src="anh/ba-noi-sau.webp" width="900" height="1110" alt="Ảnh sau phục hồi, rõ mặt và tóc">
-<div class="khu"><div class="old"><img src="anh/ba-noi-truoc.webp" width="900" height="1110" alt="Ảnh chân dung cũ ố vàng, mất nét"></div></div>
+<figure><div class="ba" id="ba"><img src="anh/ong-ba-ngoai-sau.webp?2" width="900" height="1110" alt="Ông bà trong phông nền nâu, trang phục mới">
+<div class="khu"><div class="old"><img src="anh/ong-ba-ngoai-truoc.webp?2" width="900" height="1110" alt="Ảnh ông bà chụp chung trong đám cưới"></div></div>
 <input type="range" min="0" max="100" value="52" aria-label="Kéo để so sánh trước và sau"><div class="khu"><i class="tay"></i></div><b style="left:14px">Trước</b><b style="right:14px">Sau</b></div>
-<figcaption>Kéo ngang để so sánh. Ảnh ố vàng, bay nét gần hết mặt.</figcaption></figure>
+<figcaption>Kéo ngang để so sánh. Tách ông bà khỏi ảnh đám cưới, thay phông và trang phục.</figcaption></figure>
 </div></header>
 
 <main>
 <section class="band lam" id="da-lam"><div class="in"><h2>Ảnh đã làm cho khách</h2><div class="luoi">
-<article><div class="ba"><img src="anh/ong-ba-ngoai-sau.webp" width="800" height="800" loading="lazy" alt="Ông bà trong phông nền nâu, trang phục mới">
-<div class="khu"><div class="old"><img src="anh/ong-ba-ngoai-truoc.webp" width="800" height="800" loading="lazy" alt="Ảnh ông bà chụp chung trong đám cưới"></div></div>
-<input type="range" min="0" max="100" value="52" aria-label="Kéo để so sánh trước và sau"><div class="khu"><i class="tay"></i></div><b style="left:14px">Trước</b><b style="right:14px">Sau</b></div><h3>Tách ông bà khỏi ảnh đám cưới</h3><p>Bỏ người phía sau, thay phông và trang phục, giữ nguyên dáng ngồi.</p></article>
+<article><div class="ba"><img src="anh/ba-noi-sau.webp?2" width="800" height="800" loading="lazy" alt="Ảnh sau phục hồi, rõ mặt và tóc">
+<div class="khu"><div class="old"><img src="anh/ba-noi-truoc.webp?2" width="800" height="800" loading="lazy" alt="Ảnh chân dung cũ ố vàng, mất nét"></div></div>
+<input type="range" min="0" max="100" value="52" aria-label="Kéo để so sánh trước và sau"><div class="khu"><i class="tay"></i></div><b style="left:14px">Trước</b><b style="right:14px">Sau</b></div><h3>Cứu ảnh ố vàng, bay nét</h3><p>Mặt gần như mất hết, dựng lại rõ từng nét và sợi tóc.</p></article>
 <article><div class="ba"><img src="anh/anh-cuoi-sau.webp" width="800" height="800" loading="lazy" alt="Ảnh cưới đã lên màu và làm nét">
 <div class="khu"><div class="old"><img src="anh/anh-cuoi-truoc.webp" width="800" height="800" loading="lazy" alt="Ảnh cưới đen trắng cũ"></div></div>
 <input type="range" min="0" max="100" value="52" aria-label="Kéo để so sánh trước và sau"><div class="khu"><i class="tay"></i></div><b style="left:14px">Trước</b><b style="right:14px">Sau</b></div><h3>Lên màu ảnh cưới xưa</h3><p>Ảnh đen trắng cháy sáng, làm rõ mặt từng người rồi lên màu.</p></article>
@@ -225,6 +227,9 @@ for(const b of document.querySelectorAll('[data-to]'))b.addEventListener('click'
 const API='https://script.google.com/macros/s/AKfycbzkFBoJrGBWQ3aqb84JYXX1DWCMjg-DN3bxeNsUq1zhG7ATIk3X41vXNelmbk4-cknokA/exec';
 const goi=async(f,...a)=>{let r;try{r=await(await fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({f,a})})).json()}catch{throw new Error('Mạng chập chờn, chưa gửi được.')}if(r.e)throw new Error(r.e);return r.v};
 let files=[],dang=null;
+// Chọn loại nào thì gợi ý chữ dặn thêm theo loại đó.
+const GOI={'Làm nét ảnh cũ':'Ví dụ: giữ nguyên nét mặt, làm rõ hơn','Lên màu':'Ví dụ: áo dài màu đỏ, tóc đen','Ảnh thờ':'Ví dụ: áo vest đen, nền xanh, khổ 20x30','Ảnh thẻ':'Ví dụ: 3x4, nền trắng, áo sơ mi','Ghép thêm người':'Ví dụ: ghép bố ở ảnh 2 vào ảnh 1','Xoá người, vật':'Ví dụ: xoá người áo đỏ bên trái','Đổi nền, quần áo':'Ví dụ: nền studio, mặc áo dài'};
+$('loai').addEventListener('change',e=>{const c=e.target.checked?e.target.value:(document.querySelector('#loai input:checked')||{}).value;$('note').placeholder=GOI[c]||'Ví dụ: làm nét, lên màu'});
 const kieu=f=>{const x=(f.name.split('.').pop()||'').toLowerCase();return ({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif'})[x]||f.type};
 const ve=()=>{$('thumbs').replaceChildren(...files.map((f,i)=>{const d=document.createElement('div'),b=document.createElement('button');let m;if(/hei/.test(kieu(f))){m=document.createElement('span');m.textContent='Ảnh HEIC'}else{m=document.createElement('img');m.alt='Ảnh '+(i+1);m.src=f.u=f.u||URL.createObjectURL(f)}b.type='button';b.textContent='Bỏ ảnh';b.addEventListener('click',()=>{if($('gui').disabled)return;files.splice(i,1);dang=null;ve()});d.append(m,b);return d}))};
 $('anh').addEventListener('change',e=>{let bo=0;for(const f of e.target.files){if(files.length>=10||f.size>15*1024*1024||!/^image\/(jpeg|png|webp|hei[cf])$/.test(kieu(f)))bo++;else files.push(f)}e.target.value='';dang=null;ve();$('said').textContent=bo?`Có ${bo} ảnh không nhận được vì quá 15 MB, sai loại hoặc quá 10 ảnh.`:''});
@@ -237,7 +242,7 @@ $('gui').addEventListener('click',async()=>{const s=$('said');
   if(!/^(\+?84|0)\d{9}$/.test($('zalo').value.replace(/[^\d+]/g,''))){s.textContent='Số Zalo chưa đúng, cần 10 số bắt đầu bằng 0.';$('zalo').focus();return}
   $('gui').disabled=$('anh').disabled=true;
   try{s.textContent='Đang tạo đơn...';bar(4);
-    if(!dang)dang={...await goi('taoDon',{ten:$('ten').value,zalo:$('zalo').value,loai:'',tam:'',yeuCau:$('note').value,dau:$('tiem').open?$('dau').value:'',dongY:true,choDang:false,web:$('web').value}),n:0};
+    if(!dang)dang={...await goi('taoDon',{ten:$('ten').value,zalo:$('zalo').value,loai:[...document.querySelectorAll('#loai input:checked')].map(x=>x.value).join(', '),tam:'',yeuCau:$('note').value,dau:$('tiem').open?$('dau').value:'',dongY:true,choDang:false,web:$('web').value}),n:0};
     while(dang.n<files.length){s.textContent=`Đang gửi ảnh ${dang.n+1}/${files.length}, đừng tắt trang.`;const f=files[dang.n],N=files.length;bar(5+90*dang.n/N);bar(5+90*(dang.n+.85)/N,true);await goi('guiAnh',dang.ma,dang.ve,dang.n+1,kieu(f),await doc(f));dang.n++}
     bar(97);await goi('xongDon',dang.ma,dang.ve);$('bar').hidden=true;
     s.textContent='';$('ma').textContent=dang.ma;$('done').hidden=false;$('gui').hidden=$('ck').hidden=true;nho(dang.ma,$('zalo').value);$('done').scrollIntoView({block:'center',behavior:EM?'auto':'smooth'});$('mx').value=dang.ma;$('zx').value=$('zalo').value;
