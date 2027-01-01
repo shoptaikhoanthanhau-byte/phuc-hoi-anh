@@ -314,7 +314,7 @@ $('ung').addEventListener('click',()=>tra($('ung'),true));$('sua').addEventListe
 $('cacc').addEventListener('click',()=>copy('0377173002','accsaid','Đã chép số tài khoản. Chỉ chuyển sau khi bạn đã đồng ý giá, đúng tên ở trên.','Máy không cho chép tự động. Bạn nhấn giữ vào số tài khoản để chép.'));
 const vt=x=>[`translateX(${x-100}%)`,`translateX(${100-x}%)`,`translateX(${x}%)`];let chuyen=[];
 for(const b of document.querySelectorAll('.ba')){const q=c=>b.querySelector(c),lop=[q('.old'),q('.old img'),q('.tay')],k=q('input');
-  const dat=()=>{if(b.id){for(const a of chuyen)a.cancel();chuyen=[];k.dataset.k=1}const v=vt(+k.value);lop.forEach((e,i)=>e.style.transform=v[i])};k.addEventListener('input',dat);
+  const dat=()=>{if(b.id){for(const a of chuyen)a.cancel();chuyen=[];k.dataset.k=1}const v=vt(+k.value);lop.forEach((e,i)=>e.style.transform=v[i])};k.addEventListener('input',dat);if(!b.id&&k.value!=='52')dat();
   // Trượt giới thiệu: chỉ đổi transform nên card đồ hoạ lo hết, không vẽ lại ảnh.
   if(b.id&&!EM)Promise.all([...b.querySelectorAll('img')].map(i=>i.decode())).then(()=>{if(k.dataset.k)return;const m=[52,84,24,52].map(vt);chuyen=lop.map((e,i)=>e.animate(m.map(v=>({transform:v[i],easing:'cubic-bezier(.45,0,.55,1)'})),{duration:4200,delay:500}))}).catch(()=>{})}
 for(const a of document.querySelectorAll('.moi'))a.addEventListener('click',e=>{e.preventDefault();$('form').scrollIntoView({block:'center',behavior:EM?'auto':'smooth'})});
