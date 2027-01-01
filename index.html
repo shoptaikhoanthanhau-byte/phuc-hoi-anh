@@ -26,11 +26,11 @@ figure{margin:0;justify-self:center;width:100%;max-width:430px}
 .ba{position:relative;aspect-ratio:900/1110;background:#fff;box-shadow:0 0 0 12px #fff6ee,14px 20px 0 12px var(--deep);margin:12px}
 .ba img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .khu{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.old,#cui,#tay{will-change:transform}.old{position:absolute;inset:0;overflow:hidden;transform:translateX(-48%)}#cui{transform:translateX(48%)}
-#tay{position:absolute;inset:0;transform:translateX(52%)}#tay::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff}
-#tay::after{content:"";position:absolute;top:50%;left:0;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%23c9241c' stroke-width='3'%3E%3Cpath d='M18 15l-8 8 8 8M28 15l8 8-8 8'/%3E%3C/svg%3E");box-shadow:0 2px 0 #0004}
+.old,.old img,.tay{will-change:transform}.old{position:absolute;inset:0;overflow:hidden;transform:translateX(-48%)}.old img{transform:translateX(48%)}
+.tay{position:absolute;inset:0;transform:translateX(52%)}.tay::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff}
+.tay::after{content:"";position:absolute;top:50%;left:0;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%23c9241c' stroke-width='3'%3E%3Cpath d='M18 15l-8 8 8 8M28 15l8 8-8 8'/%3E%3C/svg%3E");box-shadow:0 2px 0 #0004}
 .ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.ba input:focus-visible~.khu #tay::after{outline:3px solid var(--red);outline-offset:3px}
+.ba input:focus-visible~.khu .tay::after{outline:3px solid var(--red);outline-offset:3px}
 .ba b{position:absolute;bottom:14px;background:#30090fd9;color:#fff;font-size:14px;font-weight:500;padding:4px 10px;border-radius:4px;pointer-events:none}
 figcaption{font-size:13px;color:#eabdb2;margin:36px 12px 0}
 .calc{background:var(--paper)}
@@ -87,6 +87,12 @@ form{display:grid;gap:14px}#sx{margin-top:14px}#ds{display:grid;gap:14px}#ds img
 .gia{background:var(--paper);border-top:1px solid var(--line)}.gia #rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}#baogia{background:var(--rose);border-radius:6px;padding:20px;margin-top:16px}#baogia .acc{margin-bottom:12px}#baogia .red{width:100%;margin-top:14px;min-height:52px}#tra{border:1px solid var(--line);border-radius:6px;padding:20px;margin-top:16px;text-align:center}#tra p{margin:0 auto}#tra canvas{display:block;width:min(260px,100%);margin:12px auto;image-rendering:pixelated}#tra button{width:100%;margin-top:10px}#tra .small{margin-top:10px}
 @media(max-width:760px){.gia #rows{grid-template-columns:minmax(0,1fr)}.hero p{margin-block:12px 18px}}@media(max-width:480px){.card .two{grid-template-columns:1fr 1fr;gap:12px}}
 
+.lam{background:var(--paper)}.luoi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px}.luoi h3{margin-top:12px}.luoi p{font-size:15px;color:var(--dim);margin-top:2px}.lam .small{margin-top:26px}
+.luoi .ba{aspect-ratio:1;margin:0;box-shadow:none;background:var(--rose)}
+.ghep{position:relative;aspect-ratio:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}.ghep img{display:block;width:100%;height:100%;object-fit:cover;background:var(--rose)}.ghep img:nth-child(3){grid-area:1/2/3/3}
+.ghep b{position:absolute;bottom:10px;left:8px;background:#30090fd9;color:#fff;font-size:13px;font-weight:500;padding:3px 8px;border-radius:4px}.ghep b+b{left:auto;right:10px;font-size:14px}
+.moi{aspect-ratio:1;background:var(--plum);color:#fff1ec;padding:clamp(20px,2.6vw,34px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;text-decoration:none}.moi strong{font:600 clamp(26px,2.8vw,34px)/1.15 Lora,Georgia,serif}.moi em{font-style:normal;font-weight:700;background:var(--red);align-self:flex-start;padding:12px 22px;border-radius:6px;margin-top:8px;transition:transform .25s var(--e)}.moi:hover em{transform:translateX(6px)}
+@media(max-width:900px){.luoi{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.luoi{grid-template-columns:minmax(0,1fr)}.moi{aspect-ratio:auto}}
 .btn,button{transition:transform .25s var(--e),background-color .25s}.btn:active,button:active{transform:scale(.97)}
 .pick{transition:background-color .2s,transform .2s}.pick.keo{background:#f7cfc6;transform:scale(1.015)}.pick svg{width:40px;height:40px;color:var(--red)}
 #thumbs div{animation:hien .5s var(--e) both}
@@ -125,13 +131,26 @@ ol.ray{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:16px 0 14px;po
 <div id="bar" hidden><i></i></div><p id="said" role="status"></p>
 <div id="done" hidden><svg class="tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M20 33l9 9 16-18"/></svg><p>Đã nhận ảnh. Mã đơn của bạn</p><p class="acc" id="ma"></p><p class="small">Dự kiến có báo giá trong khoảng 2 giờ, gửi buổi tối muộn thì sáng hôm sau. Chụp lại mã này để xem giá và demo, đừng gửi mã cho người lạ.</p><button type="button" id="cma">Chép mã đơn</button></div></div>
 <button type="button" class="lk" data-to="xem-demo" id="toi">Đã gửi ảnh rồi? Xem báo giá và demo</button></div>
-<figure><div class="ba" id="ba"><img src="sau.webp" width="900" height="1110" alt="Hình vẽ chân dung sau phục hồi, màu rõ">
-<div class="khu"><div class="old" id="cu"><img id="cui" src="truoc.webp" width="900" height="1110" alt="Hình vẽ chân dung trước phục hồi, phai màu và nứt"></div></div>
-<input type="range" id="cmp" min="0" max="100" value="52" aria-label="Kéo để so sánh trước và sau"><div class="khu"><i id="tay"></i></div><b style="left:14px">Trước</b><b style="right:14px">Sau</b></div>
-<figcaption>Kéo ngang để so sánh. Đây là hình vẽ minh hoạ, không phải ảnh khách.</figcaption></figure>
+<figure><div class="ba" id="ba"><img src="anh/ba-noi-sau.webp" width="900" height="1110" alt="Ảnh sau phục hồi, rõ mặt và tóc">
+<div class="khu"><div class="old"><img src="anh/ba-noi-truoc.webp" width="900" height="1110" alt="Ảnh chân dung cũ ố vàng, mất nét"></div></div>
+<input type="range" min="0" max="100" value="52" aria-label="Kéo để so sánh trước và sau"><div class="khu"><i class="tay"></i></div><b style="left:14px">Trước</b><b style="right:14px">Sau</b></div>
+<figcaption>Kéo ngang để so sánh. Ảnh ố vàng, bay nét gần hết mặt.</figcaption></figure>
 </div></header>
 
 <main>
+<section class="band lam" id="da-lam"><div class="in"><h2>Ảnh đã làm cho khách</h2><div class="luoi">
+<article><div class="ba"><img src="anh/ong-ba-ngoai-sau.webp" width="800" height="800" loading="lazy" alt="Ông bà trong phông nền nâu, trang phục mới">
+<div class="khu"><div class="old"><img src="anh/ong-ba-ngoai-truoc.webp" width="800" height="800" loading="lazy" alt="Ảnh ông bà chụp chung trong đám cưới"></div></div>
+<input type="range" min="0" max="100" value="52" aria-label="Kéo để so sánh trước và sau"><div class="khu"><i class="tay"></i></div><b style="left:14px">Trước</b><b style="right:14px">Sau</b></div><h3>Tách ông bà khỏi ảnh đám cưới</h3><p>Bỏ người phía sau, thay phông và trang phục, giữ nguyên dáng ngồi.</p></article>
+<article><div class="ba"><img src="anh/anh-cuoi-sau.webp" width="800" height="800" loading="lazy" alt="Ảnh cưới đã lên màu và làm nét">
+<div class="khu"><div class="old"><img src="anh/anh-cuoi-truoc.webp" width="800" height="800" loading="lazy" alt="Ảnh cưới đen trắng cũ"></div></div>
+<input type="range" min="0" max="100" value="52" aria-label="Kéo để so sánh trước và sau"><div class="khu"><i class="tay"></i></div><b style="left:14px">Trước</b><b style="right:14px">Sau</b></div><h3>Lên màu ảnh cưới xưa</h3><p>Ảnh đen trắng cháy sáng, làm rõ mặt từng người rồi lên màu.</p></article>
+<article><div class="ghep"><img src="anh/me-con-1.webp" width="320" height="480" loading="lazy" alt="Ảnh thờ của mẹ bị ám đỏ"><img src="anh/me-con-2.webp" width="320" height="480" loading="lazy" alt="Ảnh tự chụp của con"><img src="anh/me-con-sau.webp" width="640" height="966" loading="lazy" alt="Hai mẹ con ngồi cạnh nhau"><b>2 ảnh gốc</b><b>Sau khi ghép</b></div><h3>Con ngồi cạnh mẹ</h3><p>Ghép từ ảnh thờ ám đỏ của mẹ và ảnh tự chụp của con.</p></article>
+<article><div class="ghep"><img src="anh/ong-chau-1.webp" width="320" height="480" loading="lazy" alt="Ảnh thẻ cũ của ông bị mờ"><img src="anh/ong-chau-2.webp" width="320" height="480" loading="lazy" alt="Ảnh tự chụp của cháu"><img src="anh/ong-chau-sau.webp" width="640" height="966" loading="lazy" alt="Hai ông cháu đứng cạnh nhau"><b>2 ảnh gốc</b><b>Sau khi ghép</b></div><h3>Cháu đứng cạnh ông nội</h3><p>Ông chỉ còn một ảnh thẻ mờ, làm rõ lại rồi ghép cùng cháu.</p></article>
+<article><div class="ghep"><img src="anh/ong-ba-1.webp" width="320" height="480" loading="lazy" alt="Ảnh bà chụp riêng"><img src="anh/ong-ba-2.webp" width="320" height="480" loading="lazy" alt="Ảnh ông chụp riêng"><img src="anh/ong-ba-sau.webp" width="640" height="966" loading="lazy" alt="Ông bà ngồi hai bên bàn trà"><b>2 ảnh gốc</b><b>Sau khi ghép</b></div><h3>Ông bà ngồi chung một khung</h3><p>Hai ảnh chụp riêng, ghép lại ngồi cạnh nhau bên bàn trà.</p></article>
+<a class="moi" href="#form" target="_self"><strong>Ảnh nhà bạn thì sao?</strong><span>Gửi lên, Trường Thành xem rồi báo giá. Chưa mất tiền.</span><em>Gửi ảnh</em></a>
+</div><p class="small">Khách trong các ảnh này đã đồng ý cho đăng.</p></div></section>
+
 <section class="band demo" id="xem-demo"><div class="in"><div><h2>Xem báo giá và demo</h2><form id="fx"><label for="mx">Mã đơn<input type="text" id="mx" maxlength="12" autocapitalize="characters" autocomplete="off"></label><label for="zx">Số Zalo đã để lại<input type="tel" id="zx" maxlength="16" inputmode="tel"></label><button class="red" id="bx">Xem đơn của tôi</button></form><p id="sx" role="status"></p>
 <div id="td" hidden><p class="dau"><b id="tma"></b><span id="tten"></span></p><ol class="ray" id="ray" aria-label="Tiến độ đơn"></ol><p class="hen"><b id="h1"></b><span id="h2"></span></p><button type="button" class="lk" id="quen">Xoá đơn này khỏi máy</button></div>
 <div id="baogia" hidden><p>Giá của bạn</p><p class="acc" id="g1"></p><div class="split"><div>Cọc trước 50%<b id="g2"></b></div><div>Trả khi đã ưng<b id="g3"></b></div></div><button type="button" class="red" id="chot">Đồng ý giá này</button><p class="small">Bấm đồng ý để nhận mã chuyển cọc. Tiền cọc không hoàn lại.</p></div>
@@ -238,11 +257,12 @@ $('quen').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch{}
 const tra=(b,u)=>{const m=$('mx').value,z=$('zx').value;chay(b,async()=>{await hien(await goi('gopY',m,z,u,$('gy').value),m,z);$('gy').value=''})};
 $('ung').addEventListener('click',()=>tra($('ung'),true));$('sua').addEventListener('click',()=>$('gy').value.trim()?tra($('sua'),false):$('sx').textContent='Bạn ghi rõ chỗ cần sửa giúp mình.');
 $('cacc').addEventListener('click',()=>copy('0377173002','accsaid','Đã chép số tài khoản. Chỉ chuyển sau khi bạn đã đồng ý giá, đúng tên ở trên.','Máy không cho chép tự động. Bạn nhấn giữ vào số tài khoản để chép.'));
-const vt=x=>[`translateX(${x-100}%)`,`translateX(${100-x}%)`,`translateX(${x}%)`],lop=[$('cu'),$('cui'),$('tay')];let chuyen=[];
-const cmp=()=>{for(const a of chuyen)a.cancel();chuyen=[];const v=vt(+$('cmp').value);lop.forEach((e,i)=>e.style.transform=v[i])};$('cmp').addEventListener('input',cmp);
-cmp();
-// Trượt giới thiệu: chỉ đổi transform nên card đồ hoạ lo hết, không vẽ lại ảnh.
-if(!EM)Promise.all([...document.querySelectorAll('.ba img')].map(i=>i.decode())).then(()=>{if(+$('cmp').value!==52)return;const m=[52,84,24,52].map(vt);chuyen=lop.map((e,i)=>e.animate(m.map(v=>({transform:v[i],easing:'cubic-bezier(.45,0,.55,1)'})),{duration:4200,delay:500}))}).catch(()=>{});
+const vt=x=>[`translateX(${x-100}%)`,`translateX(${100-x}%)`,`translateX(${x}%)`];let chuyen=[];
+for(const b of document.querySelectorAll('.ba')){const q=c=>b.querySelector(c),lop=[q('.old'),q('.old img'),q('.tay')],k=q('input');
+  const dat=()=>{if(b.id){for(const a of chuyen)a.cancel();chuyen=[];k.dataset.k=1}const v=vt(+k.value);lop.forEach((e,i)=>e.style.transform=v[i])};k.addEventListener('input',dat);
+  // Trượt giới thiệu: chỉ đổi transform nên card đồ hoạ lo hết, không vẽ lại ảnh.
+  if(b.id&&!EM)Promise.all([...b.querySelectorAll('img')].map(i=>i.decode())).then(()=>{if(k.dataset.k)return;const m=[52,84,24,52].map(vt);chuyen=lop.map((e,i)=>e.animate(m.map(v=>({transform:v[i],easing:'cubic-bezier(.45,0,.55,1)'})),{duration:4200,delay:500}))}).catch(()=>{})}
+for(const a of document.querySelectorAll('.moi'))a.addEventListener('click',e=>{e.preventDefault();$('form').scrollIntoView({block:'center',behavior:EM?'auto':'smooth'})});
 // Mở lại trang là thấy ngay đơn đã gửi từ máy này.
 try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c){$('mx').value=c.ma;$('zx').value=c.zalo;chay($('bx'),async()=>hien(await goi('xemDon',c.ma,c.zalo),c.ma,c.zalo))}}catch{}
 }
