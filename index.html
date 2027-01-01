@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="description" content="Phục hồi ảnh cũ: gửi ảnh, nhận báo giá, xem bản demo trước khi trả nốt. Thành Âu làm gì.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' data: blob:;connect-src https://script.google.com https://script.googleusercontent.com;base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer">
 <base target="_blank"><title>Phục hồi ảnh cũ</title>
-<meta property="og:title" content="Phục hồi ảnh cũ, giá từ 100.000đ"><meta property="og:description" content="Gửi ảnh, nhận báo giá, xem demo trước khi trả nốt. Thành Âu làm gì.">
+<meta property="og:title" content="Phục hồi ảnh cũ, giá từ 150.000đ"><meta property="og:description" content="Gửi ảnh, nhận báo giá, xem demo trước khi trả nốt. Thành Âu làm gì.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Lora:wght@600&display=swap">
 <style>
@@ -213,10 +213,10 @@ html{scroll-padding-top:59px}@media(prefers-reduced-motion:no-preference){html{s
 {
 // SỬA GIÁ Ở ĐÂY. from:true nghĩa là "từ".
 const GIA=[
- {ten:'Hỏng nhẹ',gia:100000,from:false,mo:'Ố vàng, phai màu, xước nhỏ, mặt vẫn rõ'},
- {ten:'Ghép ảnh',gia:100000,from:true,mo:'Ghép người từ nhiều ảnh vào một tấm'},
- {ten:'Hỏng nặng',gia:250000,from:true,mo:'Rách, mốc, mất mảng, mặt bị mờ'},
- {ten:'Rất khó',gia:400000,from:true,mo:'Gần mất nét mặt, hỏng khắp ảnh, nhiều người'}
+ {ten:'Hỏng nhẹ',gia:150000,from:false,mo:'Ố vàng, phai màu, xước nhỏ, mặt vẫn rõ'},
+ {ten:'Ghép ảnh',gia:250000,from:true,mo:'Ghép người từ nhiều ảnh vào một tấm'},
+ {ten:'Hỏng nặng',gia:400000,from:true,mo:'Rách, mốc, mất mảng, mặt bị mờ'},
+ {ten:'Rất khó',gia:700000,from:true,mo:'Gần mất nét mặt, hỏng khắp ảnh, nhiều người'}
 ];
 const KEY='don-phuc-hoi-anh',$=i=>document.getElementById(i),vnd=n=>n.toLocaleString('vi-VN')+'đ';
 $('rows').innerHTML=GIA.map(g=>`<div class="row"><div><h3>${g.ten}</h3><p>${g.mo}</p></div><strong>${g.from?'từ ':''}${vnd(g.gia)}</strong></div>`).join('');
