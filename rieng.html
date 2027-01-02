@@ -46,8 +46,9 @@ input[type=text],textarea{font:inherit;font-weight:400;color:var(--ink);backgrou
 <div><h2>Đang làm và đã xong</h2><p class="mo" id="sds" role="status"></p><div id="ds"></div></div>
 </section></main>
 <script>
-const $=i=>document.getElementById(i),K='chu';let tok='',files=[],dang=null,hen=0;
-try{tok=localStorage.getItem(K)||''}catch{}
+const $=i=>document.getElementById(i),K='chu';if(top!==self)document.documentElement.replaceChildren();
+let tok='',rid='',files=[],dang=null,hen=0;
+try{tok=localStorage.getItem(K)||'';rid=sessionStorage.getItem('rid')||''}catch{}
 const API='https://script.google.com/macros/s/AKfycbzkFBoJrGBWQ3aqb84JYXX1DWCMjg-DN3bxeNsUq1zhG7ATIk3X41vXNelmbk4-cknokA/exec';
 const goi=async(f,...a)=>{let r;try{r=await(await fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({f,a})})).json()}catch{throw new Error('Mạng chập chờn, chưa gửi được.')}if(r.e)throw new Error(r.e);return r.v};
 const kieu=f=>{const x=(f.name.split('.').pop()||'').toLowerCase();return ({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif'})[x]||f.type};
@@ -61,8 +62,8 @@ const hien=()=>{$('vao').hidden=!!tok;$('lam').hidden=$('ra').hidden=!tok};
 const quen=()=>{tok='';try{localStorage.removeItem(K)}catch{}cu.clear();$('ds').replaceChildren();hien()};
 const loiVe=e=>{if(/vào lại bằng mã/.test(e.message)){quen();$('sm').textContent=e.message;return true}};
 const E=(t,c,x)=>{const d=document.createElement(t);if(c)d.className=c;if(x!=null)d.textContent=x;return d};
-$('xin').addEventListener('click',async()=>{$('xin').disabled=true;$('sm').textContent='Đang gửi mã...';try{await goi('maVao');$('sm').textContent='Đã gửi, bạn mở mail lấy mã. Không thấy thì xem mục thư rác.';$('ma').focus()}catch(e){$('sm').textContent=e.message}$('xin').disabled=false});
-$('fm').addEventListener('submit',async e=>{e.preventDefault();const m=$('ma').value.replace(/\D/g,'');if(m.length!==8){$('sm').textContent='Mã có 8 số.';return}$('bm').disabled=true;$('sm').textContent='Đang kiểm tra...';try{tok=await goi('vao',m);try{localStorage.setItem(K,tok)}catch{}$('ma').value=$('sm').textContent='';hien();tai()}catch(x){$('sm').textContent=x.message}$('bm').disabled=false});
+$('xin').addEventListener('click',async()=>{$('xin').disabled=true;$('sm').textContent='Đang gửi mã...';try{rid=await goi('maVao');try{sessionStorage.setItem('rid',rid)}catch{}$('sm').textContent='Đã gửi, bạn mở mail lấy mã. Không thấy thì xem mục thư rác.';$('ma').focus()}catch(e){$('sm').textContent=e.message}$('xin').disabled=false});
+$('fm').addEventListener('submit',async e=>{e.preventDefault();const m=$('ma').value.replace(/\D/g,'');if(m.length!==8){$('sm').textContent='Mã có 8 số.';return}if(!rid){$('sm').textContent='Bấm Gửi mã vào mail trên máy này trước.';return}$('bm').disabled=true;$('sm').textContent='Đang kiểm tra...';try{tok=await goi('vao',rid,m);try{localStorage.setItem(K,tok)}catch{}$('ma').value=$('sm').textContent='';hien();tai()}catch(x){$('sm').textContent=x.message}$('bm').disabled=false});
 $('ra').addEventListener('click',()=>{const t=tok;quen();goi('raKhoi',t).catch(()=>{})});
 $('loai').append(...['Làm nét ảnh cũ','Lên màu','Ghép người','Ảnh thờ','Ảnh thẻ','Xoá người, vật','Đổi nền, quần áo','Khác'].map(t=>{const l=E('label'),i=E('input'),s=E('span','',t);i.type='checkbox';i.value=t;l.append(i,s);return l}));
 const ve=()=>$('thumbs').replaceChildren(...files.map((f,i)=>{const d=E('div'),b=E('button','','Bỏ ảnh');let m;if(/hei/.test(kieu(f)))m=E('span','','Ảnh HEIC');else{m=E('img');m.alt='Ảnh '+(i+1);m.src=f.u=f.u||URL.createObjectURL(f)}b.type='button';b.addEventListener('click',()=>{if($('gui').disabled)return;files.splice(i,1);dang=null;ve()});d.append(m,b);return d}));
