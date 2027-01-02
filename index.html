@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="description" content="Phục hồi ảnh cũ: gửi ảnh, nhận báo giá, xem bản demo trước khi trả nốt. Thành Âu làm gì.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' data: blob:;media-src 'self';connect-src https://script.google.com https://script.googleusercontent.com;base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer">
 <base target="_blank"><title>Phục hồi ảnh cũ</title>
-<meta property="og:title" content="Phục hồi ảnh cũ, giá từ 150.000đ"><meta property="og:description" content="Gửi ảnh, nhận báo giá, xem demo trước khi trả nốt. Thành Âu làm gì.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://shoptaikhoanthanhau-byte.github.io/phuc-hoi-anh/"><meta property="og:image" content="https://shoptaikhoanthanhau-byte.github.io/phuc-hoi-anh/anh/chia-se.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="Phục hồi ảnh cũ, giá từ 150.000đ"><meta property="og:description" content="Gửi ảnh, nhận báo giá, xem demo trước khi trả nốt. Thành Âu làm gì.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Lora:wght@600&display=swap">
 <style>
@@ -140,13 +140,14 @@ html{scroll-padding-top:59px}@media(prefers-reduced-motion:no-preference){html{s
 @keyframes hien{from{opacity:0;transform:translateY(16px)}}@keyframes mo{from{opacity:0}}@keyframes no{from{transform:scale(0)}}@keyframes ve{from{stroke-dashoffset:40}}@keyframes keo{from{transform:scaleX(0)}}@keyframes nhip{from{opacity:.6}to{transform:scale(2.6);opacity:0}}@keyframes luot{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @media(hover:hover){.red:hover:not(:disabled){background:#a91b15}.pick:hover{background:#f9d6cd}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ray li.nay span::before{display:none}}
+.dau .hz{display:inline-flex;align-items:center;min-height:48px;margin:2px 0 22px;padding:0 20px;border:1.5px solid #f3d3ca;border-radius:6px;color:#fff1ec;font-weight:700;text-decoration:none}.dau .hz:hover{background:#ffffff1a}#rows2{margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}#rows2 .lo{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-top:1px solid var(--line)}#rows2 h3{font-size:18px}#rows2 p{font-size:15px;color:var(--dim)}#rows2 .lo>div{min-width:0;flex:1}#rows2 strong{flex:none;color:var(--red);white-space:nowrap;font:600 22px/1.1 Lora,Georgia,serif}@media(max-width:900px){#rows2{grid-template-columns:minmax(0,1fr);margin-top:18px}}
 </style></head><body>
 
 
 <nav class="top" aria-label="Menu"><div><a href="#dautrang" target="_self" class="ten">Thành Âu làm gì</a><a href="#gia" target="_self" class="mn">Giá</a><a href="#da-lam" target="_self" class="mn">Ảnh đã làm</a><a href="#quy-trinh" target="_self" class="mn">Quy trình</a><a href="#xem-demo" target="_self" class="xd" id="navd">Xem đơn</a><a href="#form" target="_self" class="gd">Gửi ảnh</a></div></nav>
 <header class="band hero" id="dautrang"><div class="in">
 <div class="trai"><div class="dau"><h1>Gửi ảnh cũ, nhận báo giá</h1>
-<p>Trường Thành xem ảnh rồi báo giá qua Zalo. Ưng giá mới cọc, ưng demo mới trả nốt.</p></div>
+<p>Trường Thành xem ảnh rồi báo giá qua Zalo. Ưng giá mới cọc, ưng demo mới trả nốt.</p><a class="hz" href="https://zalo.me/0898944938" target="_blank" rel="noopener">Nhắn Zalo hỏi trước</a></div>
 <div class="cot"><button type="button" data-to="xem-demo" id="toi"><span><small id="toi1">Đã gửi ảnh rồi?</small><b id="toi2">Xem báo giá và demo</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <div class="card" id="form"><label class="pick" for="anh"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h30v23H5zM6 28l9-9 7 7 4-4 8 8M20 3"/><circle cx="27" cy="16" r="2.5"/></svg><b>Chọn ảnh cần làm</b><span>Tối đa 10 ảnh, ảnh nặng bao nhiêu cũng được</span><input type="file" id="anh" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple></label><div id="thumbs"></div>
 <div class="two"><label for="ten">Tên của bạn<input type="text" id="ten" maxlength="60" autocomplete="name"></label><label for="zalo">Số Zalo<input type="tel" id="zalo" maxlength="16" inputmode="tel" autocomplete="tel"></label></div>
@@ -167,7 +168,7 @@ html{scroll-padding-top:59px}@media(prefers-reduced-motion:no-preference){html{s
 </div></header>
 
 <main>
-<section class="band gia" id="gia"><div class="in"><h2>Giá tham khảo mỗi tấm</h2><div id="rows"></div></div></section>
+<section class="band gia" id="gia"><div class="in"><h2>Giá tham khảo mỗi tấm</h2><div id="rows"></div><div id="rows2"></div><p class="small" style="margin-top:14px">Ảnh vừa lên màu vừa hỏng nặng thì tính theo mức hỏng. Giá đúng báo sau khi xem ảnh.</p></div></section>
 
 <section class="band lam" id="da-lam"><div class="in"><h2>Ảnh đã làm cho khách</h2><div class="luoi">
 <article><div class="ba"><img src="anh/ca-map-sau.webp" width="800" height="800" loading="lazy" alt="Sau khi làm: Đổi cá thành cá mập">
@@ -196,7 +197,7 @@ html{scroll-padding-top:59px}@media(prefers-reduced-motion:no-preference){html{s
 <li><h3>Gửi ảnh</h3><p>Gửi ảnh rõ nhất bạn có, để lại số Zalo.</p><em>Khoảng 1 phút</em></li>
 <li><h3>Nhận báo giá</h3><p>Trường Thành xem ảnh rồi báo giá đúng cho ảnh đó.</p><em>Trong khoảng 2 giờ</em></li>
 <li class="pay"><h3>Cọc 50%</h3><p>Đồng ý giá trên trang thì hiện mã QR chuyển cọc. Nhận cọc là bắt đầu làm. Tiền cọc không hoàn lại.</p><em>Bắt đầu ngay trong ngày</em></li>
-<li><h3>Xem demo</h3><p>Demo có chữ chìm. Chưa ưng thì ghi chỗ cần sửa.</p><em>Khoảng 24 giờ, ảnh khó 1 đến 2 ngày</em></li>
+<li><h3>Xem demo</h3><p>Demo có chữ chìm. Chưa ưng thì ghi chỗ cần sửa, được sửa 5 lần.</p><em>Khoảng 24 giờ, ảnh khó 1 đến 2 ngày</em></li>
 <li class="pay"><h3>Trả nốt, nhận bản nét</h3><p>Chuyển 50% còn lại là tải ảnh nét, không logo, ngay trên trang này.</p><em>Khoảng 1 giờ sau khi nhận tiền</em></li>
 </ol><p class="small" style="margin-top:22px">Thời gian tính trong khung 8h đến 22h. Đây là dự kiến, có thay đổi thì Trường Thành nhắn bạn qua Zalo.</p></div></section>
 
@@ -204,8 +205,10 @@ html{scroll-padding-top:59px}@media(prefers-reduced-motion:no-preference){html{s
 <div><h2>Hỏi trước khi gửi</h2><p><b>Ba cái tên là một người</b></p><p>Thành Âu làm gì là tên kênh. Trường Thành là tên Zalo. Khuat Duy Truong Thanh là tên tài khoản MB nhận tiền.</p>
 <p style="margin-top:16px;color:#f3d3ca">Chỉ chuyển tiền theo mã QR trong đơn của bạn, sau khi đã đồng ý giá. Ai báo số khác thì đừng chuyển.</p></div>
 <dl><dt>Cọc rồi đổi ý có được hoàn không?</dt><dd>Không. Cọc 50% không hoàn lại vì nhận cọc là bắt tay vào làm. Bạn xem giá trước, đồng ý rồi hãy cọc.</dd>
-<dt>Chưa ưng thì được sửa mấy lần?</dt><dd>Không giới hạn số lần. Bạn ghi rõ chỗ cần sửa ngay dưới bản demo, ưng rồi mới trả nốt.</dd>
-<dt>Quên mã đơn thì sao?</dt><dd>Mở lại trang này trên máy đã gửi ảnh, đơn tự hiện. Đổi máy rồi thì nhắn <a href="https://zalo.me/0898944938" target="_blank" rel="noopener" style="color:inherit">Zalo 0898944938</a> bằng số bạn đã để lại.</dd>
+<dt>Chưa ưng thì được sửa mấy lần?</dt><dd>Được sửa 5 lần. Bạn ghi rõ chỗ cần sửa ngay dưới bản demo, ưng rồi mới trả nốt.</dd>
+<dt>Quên mã đơn thì sao?</dt><dd>Mở lại trang này trên máy đã gửi ảnh, đơn tự hiện. Đổi máy rồi thì nhắn <a href="https://zalo.me/0898944938" target="_blank" rel="noopener" style="color:inherit">Zalo 0898944938</a> và gửi số điện thoại đã để lại, Trường Thành tìm đơn giúp bạn.</dd>
+<dt>Có in ảnh không?</dt><dd>Có, in xong giao tận nơi. Bạn ghi cỡ ảnh muốn in ở ô dặn thêm, tiền in và giao báo riêng.</dd>
+<dt>Ảnh được giữ bao lâu?</dt><dd>12 tháng. Lỡ mất ảnh trong thời gian đó thì mở lại đơn để tải.</dd>
 <dt>Ảnh có giống người thật không?</dt><dd>Mặt trong ảnh gốc càng rõ thì càng giống. Ảnh mất nét mặt thì bạn nên gửi thêm ảnh khác của người đó. Bên mình không hứa giống 100%, nên mới có bản demo.</dd>
 <dt>Mình là tiệm, nhận ảnh của khách rồi gửi lại được không?</dt><dd>Được. Khi gửi ảnh, mở mục "Bạn là tiệm ảnh, tiệm in, quán?" và ghi tên tiệm. Demo in chìm tên tiệm bạn, bản nét không có chữ.</dd>
 <dt>Có dùng AI không?</dt><dd>Có AI hỗ trợ, sau đó chỉnh lại và soi kỹ mặt, tay.</dd>
@@ -227,8 +230,15 @@ const GIA=[
  {ten:'Hỏng nặng',gia:400000,from:true,mo:'Rách, mốc, mất mảng, mặt bị mờ'},
  {ten:'Rất khó',gia:700000,from:true,mo:'Gần mất nét mặt, hỏng khắp ảnh, nhiều người'}
 ];
+// GIÁ THEO LOẠI ẢNH
+const LOAI=[
+ {ten:'Lên màu',gia:150000,from:false,mo:'Ảnh đen trắng còn rõ mặt'},
+ {ten:'Ảnh thẻ',gia:150000,from:false,mo:'Thay nền, thay áo'},
+ {ten:'Ảnh thờ',gia:250000,from:true,mo:'Thay áo, thay phông'}
+];
 const KEY='don-phuc-hoi-anh',$=i=>document.getElementById(i),vnd=n=>n.toLocaleString('vi-VN')+'đ';
 $('rows').innerHTML=GIA.map(g=>`<div class="row"><div><h3>${g.ten}</h3><p>${g.mo}</p></div><strong>${g.from?'từ ':''}${vnd(g.gia)}</strong></div>`).join('');
+$('rows2').innerHTML=LOAI.map(g=>`<div class="lo"><div><h3>${g.ten}</h3><p>${g.mo}</p></div><strong>${g.from?'từ ':''}${vnd(g.gia)}</strong></div>`).join('');
 const EM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nho=(ma,zalo)=>{try{localStorage.setItem(KEY,JSON.stringify({ma,zalo}))}catch{}};
 const copy=async(t,o,ok,no)=>{try{await navigator.clipboard.writeText(t);$(o).textContent=ok}catch{$(o).textContent=no}};
