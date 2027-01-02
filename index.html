@@ -143,7 +143,7 @@ html{scroll-padding-top:59px}@media(prefers-reduced-motion:no-preference){html{s
 </style></head><body>
 
 
-<nav class="top" aria-label="Menu"><div><a href="#dautrang" target="_self" class="ten">Thành Âu làm gì</a><a href="#da-lam" target="_self" class="mn">Ảnh đã làm</a><a href="#gia" target="_self" class="mn">Giá</a><a href="#quy-trinh" target="_self" class="mn">Quy trình</a><a href="#xem-demo" target="_self" class="xd" id="navd">Xem đơn</a><a href="#form" target="_self" class="gd">Gửi ảnh</a></div></nav>
+<nav class="top" aria-label="Menu"><div><a href="#dautrang" target="_self" class="ten">Thành Âu làm gì</a><a href="#gia" target="_self" class="mn">Giá</a><a href="#da-lam" target="_self" class="mn">Ảnh đã làm</a><a href="#quy-trinh" target="_self" class="mn">Quy trình</a><a href="#xem-demo" target="_self" class="xd" id="navd">Xem đơn</a><a href="#form" target="_self" class="gd">Gửi ảnh</a></div></nav>
 <header class="band hero" id="dautrang"><div class="in">
 <div class="trai"><div class="dau"><h1>Gửi ảnh cũ, nhận báo giá</h1>
 <p>Trường Thành xem ảnh rồi báo giá qua Zalo. Ưng giá mới cọc, ưng demo mới trả nốt.</p></div>
@@ -167,6 +167,8 @@ html{scroll-padding-top:59px}@media(prefers-reduced-motion:no-preference){html{s
 </div></header>
 
 <main>
+<section class="band gia" id="gia"><div class="in"><h2>Giá tham khảo mỗi tấm</h2><div id="rows"></div></div></section>
+
 <section class="band lam" id="da-lam"><div class="in"><h2>Ảnh đã làm cho khách</h2><div class="luoi">
 <article><div class="ba"><img src="anh/ca-map-sau.webp" width="800" height="800" loading="lazy" alt="Sau khi làm: Đổi cá thành cá mập">
 <div class="khu"><div class="old"><img src="anh/ca-map-truoc.webp" width="800" height="800" loading="lazy" alt="Ảnh gốc trước khi làm"></div></div>
@@ -185,26 +187,26 @@ html{scroll-padding-top:59px}@media(prefers-reduced-motion:no-preference){html{s
 
 <section class="band demo" id="xem-demo"><div class="in"><div><h2>Xem báo giá và demo</h2><form id="fx"><label for="mx">Mã đơn<input type="text" id="mx" maxlength="12" autocapitalize="characters" autocomplete="off"></label><label for="zx">Số Zalo đã để lại<input type="tel" id="zx" maxlength="16" inputmode="tel"></label><button class="red" id="bx">Xem đơn của tôi</button></form><p id="sx" role="status"></p>
 <div id="baogia" hidden><p>Giá của bạn</p><p class="acc" id="g1"></p><div class="split"><div>Cọc trước 50%<b id="g2"></b></div><div>Trả khi đã ưng<b id="g3"></b></div></div><button type="button" class="red" id="chot">Đồng ý giá này</button><p class="small">Bấm đồng ý để nhận mã chuyển cọc. Tiền cọc không hoàn lại.</p></div>
-<div id="tra" hidden><p id="t0"></p><p class="acc" id="t1"></p><canvas id="qr" role="img" aria-label="Mã QR chuyển khoản"></canvas><p>MB Bank <b>0377173002</b><br>Khuat Duy Truong Thanh<br>Nội dung: <b id="t2"></b></p><button type="button" id="luu">Lưu mã QR</button><button type="button" id="cstk">Chép số tài khoản</button><div id="xn"><label class="bill" for="bill"><span id="tb">Thêm ảnh chụp chuyển khoản (không bắt buộc)</span><input type="file" id="bill" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"></label><button type="button" class="red" id="dck">Tôi đã chuyển khoản</button><p class="small" id="sb" role="status"></p></div><p class="small" id="t3"></p></div></div>
+<div id="tra" hidden><p id="t0"></p><p class="acc" id="t1"></p><canvas id="qr" role="img" aria-label="Mã QR chuyển khoản"></canvas><p>MB Bank <b>0377173002</b><br>Khuat Duy Truong Thanh (Trường Thành)<br>Nội dung: <b id="t2"></b></p><button type="button" id="luu">Lưu mã QR</button><button type="button" id="cstk">Chép số tài khoản</button><div id="xn"><label class="bill" for="bill"><span id="tb">Thêm ảnh chụp chuyển khoản (không bắt buộc)</span><input type="file" id="bill" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"></label><button type="button" class="red" id="dck">Tôi đã chuyển khoản</button><p class="small" id="sb" role="status"></p></div><p class="small" id="t3"></p></div></div>
 <div id="phai"><div id="td" hidden><p class="dau"><b id="tma"></b><span id="tten"></span></p><ol class="ray" id="ray" aria-label="Tiến độ đơn"></ol><div class="pt"><div class="pth"><span id="ptc">Tiến độ đơn</span><strong id="pts"></strong></div><div class="ptb" id="ptb" role="progressbar" aria-label="Tiến độ đơn" aria-valuemin="0" aria-valuemax="100"><i></i></div></div><p class="hen"><b id="h1"></b><span id="h2"></span></p><div class="gap"><b>Cần gấp?</b><div><a class="btn red" href="https://zalo.me/0898944938" target="_blank" rel="noopener">Nhắn Zalo 0898944938</a><a class="btn" href="tel:0898944938" target="_self">Gọi 0898944938</a></div></div><ul class="nk" id="nk" aria-label="Nhật ký làm ảnh"></ul><p class="small song" id="song"><i></i><span id="sc">Trang tự cập nhật mỗi phút, bạn cứ để mở.</span></p><button type="button" class="lk" id="quen">Xoá đơn này khỏi máy</button></div>
 <div id="mau" aria-hidden="true"><p class="small">Ví dụ khi đơn đang làm</p><div class="pt"><div class="pth"><span>Tiến độ đơn</span><strong>66%</strong></div><div class="ptb chay" style="--p:66"><i></i></div></div><ul class="nk"><li class="moi1"><time>21:05</time>Đang làm rõ khuôn mặt</li><li><time>20:40</time>Xử lý xong vết ố, vết rách</li><li><time>20:10</time>Đã nhận cọc, bắt đầu làm</li></ul></div>
 <div id="kq" hidden><div id="ds"></div><div id="fb" hidden><button type="button" class="red" id="ung">Ưng rồi, làm bản nét</button><label for="gy">Hoặc ghi chỗ cần sửa<textarea id="gy" maxlength="600" placeholder="Ví dụ: mắt trái hơi nhỏ, áo đậm hơn một chút"></textarea></label><button type="button" id="sua">Gửi yêu cầu sửa</button></div></div></div></div></section>
 
-<section class="band gia" id="gia"><div class="in"><h2>Giá tham khảo mỗi tấm</h2><div id="rows"></div></div></section>
-
 <section class="band how" id="quy-trinh"><div class="in"><h2>Từ lúc gửi ảnh tới lúc nhận bản nét</h2><ol>
 <li><h3>Gửi ảnh</h3><p>Gửi ảnh rõ nhất bạn có, để lại số Zalo.</p><em>Khoảng 1 phút</em></li>
 <li><h3>Nhận báo giá</h3><p>Trường Thành xem ảnh rồi báo giá đúng cho ảnh đó.</p><em>Trong khoảng 2 giờ</em></li>
-<li class="pay"><h3>Cọc 50%</h3><p>Đồng ý giá trên trang thì hiện mã QR chuyển cọc. Nhận cọc là bắt đầu làm.</p><em>Bắt đầu ngay trong ngày</em></li>
+<li class="pay"><h3>Cọc 50%</h3><p>Đồng ý giá trên trang thì hiện mã QR chuyển cọc. Nhận cọc là bắt đầu làm. Tiền cọc không hoàn lại.</p><em>Bắt đầu ngay trong ngày</em></li>
 <li><h3>Xem demo</h3><p>Demo có chữ chìm. Chưa ưng thì ghi chỗ cần sửa.</p><em>Khoảng 24 giờ, ảnh khó 1 đến 2 ngày</em></li>
 <li class="pay"><h3>Trả nốt, nhận bản nét</h3><p>Chuyển 50% còn lại là tải ảnh nét, không logo, ngay trên trang này.</p><em>Khoảng 1 giờ sau khi nhận tiền</em></li>
 </ol><p class="small" style="margin-top:22px">Thời gian tính trong khung 8h đến 22h. Đây là dự kiến, có thay đổi thì Trường Thành nhắn bạn qua Zalo.</p></div></section>
 
 <section class="band bank"><div class="in">
-<div><h2>Chuyển khoản</h2><p>Ngân hàng MB</p><p class="acc">0377173002</p><p>Khuat Duy Truong Thanh</p>
-<button type="button" id="cacc">Chép số tài khoản</button>
-<p style="margin-top:16px;color:#f3d3ca" id="accsaid" role="status">Chỉ chuyển sau khi bạn đã đồng ý giá, đúng số và đúng tên ở trên. Ai báo số khác thì đừng chuyển.</p></div>
-<dl><dt>Ảnh có giống người thật không?</dt><dd>Mặt trong ảnh gốc càng rõ thì càng giống. Ảnh mất nét mặt thì bạn nên gửi thêm ảnh khác của người đó. Bên mình không hứa giống 100%, nên mới có bản demo.</dd>
+<div><h2>Hỏi trước khi gửi</h2><p><b>Ba cái tên là một người</b></p><p>Thành Âu làm gì là tên kênh. Trường Thành là tên Zalo. Khuat Duy Truong Thanh là tên tài khoản MB nhận tiền.</p>
+<p style="margin-top:16px;color:#f3d3ca">Chỉ chuyển tiền theo mã QR trong đơn của bạn, sau khi đã đồng ý giá. Ai báo số khác thì đừng chuyển.</p></div>
+<dl><dt>Cọc rồi đổi ý có được hoàn không?</dt><dd>Không. Cọc 50% không hoàn lại vì nhận cọc là bắt tay vào làm. Bạn xem giá trước, đồng ý rồi hãy cọc.</dd>
+<dt>Chưa ưng thì được sửa mấy lần?</dt><dd>Không giới hạn số lần. Bạn ghi rõ chỗ cần sửa ngay dưới bản demo, ưng rồi mới trả nốt.</dd>
+<dt>Quên mã đơn thì sao?</dt><dd>Mở lại trang này trên máy đã gửi ảnh, đơn tự hiện. Đổi máy rồi thì nhắn <a href="https://zalo.me/0898944938" target="_blank" rel="noopener" style="color:inherit">Zalo 0898944938</a> bằng số bạn đã để lại.</dd>
+<dt>Ảnh có giống người thật không?</dt><dd>Mặt trong ảnh gốc càng rõ thì càng giống. Ảnh mất nét mặt thì bạn nên gửi thêm ảnh khác của người đó. Bên mình không hứa giống 100%, nên mới có bản demo.</dd>
 <dt>Mình là tiệm, nhận ảnh của khách rồi gửi lại được không?</dt><dd>Được. Khi gửi ảnh, mở mục "Bạn là tiệm ảnh, tiệm in, quán?" và ghi tên tiệm. Demo in chìm tên tiệm bạn, bản nét không có chữ.</dd>
 <dt>Có dùng AI không?</dt><dd>Có AI hỗ trợ, sau đó chỉnh lại và soi kỹ mặt, tay.</dd>
 <dt>Người lạ có xem được ảnh của mình không?</dt><dd>Ảnh nằm trong kho riêng của Trường Thành, không có link công khai. Muốn xem đơn phải có đúng cả mã đơn và số Zalo. Bạn muốn xoá ảnh thì nhắn Zalo.</dd>
@@ -318,7 +320,6 @@ const an=()=>{dangXem=null;$('mau').hidden=false;$('navd').textContent='Xem đơ
 $('quen').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch{}an();$('mx').value=$('zx').value='';$('toi1').textContent='Đã gửi ảnh rồi?';$('toi2').textContent='Xem báo giá và demo';$('sx').textContent='Đã xoá khỏi máy này. Đơn vẫn còn, bạn nhập mã là xem lại được.'});
 const tra=(b,u)=>{const m=$('mx').value,z=$('zx').value;chay(b,async()=>{await hien(await goi('gopY',m,z,u,$('gy').value),m,z);$('gy').value=''})};
 $('ung').addEventListener('click',()=>tra($('ung'),true));$('sua').addEventListener('click',()=>$('gy').value.trim()?tra($('sua'),false):$('sx').textContent='Bạn ghi rõ chỗ cần sửa giúp mình.');
-$('cacc').addEventListener('click',()=>copy('0377173002','accsaid','Đã chép số tài khoản. Chỉ chuyển sau khi bạn đã đồng ý giá, đúng tên ở trên.','Máy không cho chép tự động. Bạn nhấn giữ vào số tài khoản để chép.'));
 const vt=x=>[`translateX(${x-100}%)`,`translateX(${100-x}%)`,`translateX(${x}%)`];let chuyen=[];
 for(const b of document.querySelectorAll('.ba')){const q=c=>b.querySelector(c),lop=[q('.old'),q('.old img'),q('.tay')],k=q('input');
   const dat=()=>{if(b.id){for(const a of chuyen)a.cancel();chuyen=[];k.dataset.k=1}const v=vt(+k.value);lop.forEach((e,i)=>e.style.transform=v[i])};k.addEventListener('input',dat);if(!b.id&&k.value!=='52')dat();
